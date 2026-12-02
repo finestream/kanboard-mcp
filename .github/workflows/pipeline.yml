@@ -179,7 +179,7 @@ jobs:
           claude_args: |
             --permission-mode acceptEdits
             --add-dir ${{ runner.temp }}/failures
-            --allowedTools "Read,Glob,Grep,Edit,MultiEdit,Write,Bash(php -l:*),Bash(php tests/:*),Bash(git diff:*),Bash(git status:*),mcp__github_file_ops__commit_files,mcp__github_file_ops__delete_files"
+            --allowedTools "Read,Glob,Grep,Edit,MultiEdit,Write,Bash(php -l:*),Bash(php tests/*),Bash(git diff:*),Bash(git status:*),mcp__github_file_ops__commit_files,mcp__github_file_ops__delete_files"
             --disallowedTools "WebFetch,WebSearch"
 
       - name: Did the round commit?
