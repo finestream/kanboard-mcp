@@ -1,0 +1,35 @@
+name: Test
+
+# The required check `test` (ruleset "main (agents)").
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: PHP version
+        run: php --version
+
+      - name: Syntax of every PHP file
+        run: find . -name '*.php' -not -path './.git/*' -print0 | sort -z | xargs -0 -n1 php -l
+
+      - name: Tests
+        run: |
+          for t in tests/*Test.php; do
+            echo "== $t"
+            php "$t"
+          done
